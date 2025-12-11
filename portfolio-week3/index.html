@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio Week 3</title>
+
+  <style>
+    /* page basics */
+    body { font-family: Arial, sans-serif; margin:0; background:#f7fafc; color:#111; line-height:1.4; }
+    .container { max-width:1000px; margin:24px auto; padding:0 18px; }
+
+    /* NAV */
+    .top-nav {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:10px 18px;
+      background: white;
+      border-bottom:1px solid #e6eef8;
+      position:sticky;
+      top:0;
+      z-index:50;
+      box-shadow: 0 2px 6px rgba(10,20,40,0.03);
+    }
+    .top-nav .logo { font-weight:700; color:#0b61ff; text-decoration:none; }
+    .top-nav .nav-links a { margin-left:12px; text-decoration:none; color:#0b61ff; font-weight:600; }
+    .top-nav .nav-links a:hover { opacity:0.85; }
+
+    /* header area */
+    header.hero { padding:18px 0 8px; background:transparent; }
+    header.hero h1 { margin:0 0 6px; }
+    header.hero p { margin:0 0 14px; color:#334155; }
+
+    /* tools/test button */
+    #tools { margin-bottom:18px; }
+
+    /* ===== SLIDER ===== */
+    .projects-section { margin-top:18px; }
+    .slider {
+      position:relative;
+      max-width:900px;
+      margin:14px auto;
+      overflow:hidden;
+      border-radius:10px;
+      background:#fff;
+      box-shadow:0 8px 24px rgba(10,20,40,0.06);
+    }
+    .slides { display:flex; transition: transform 400ms ease; }
+    .slide { min-width:100%; display:block; object-fit:cover; height:360px; opacity:0.99; }
+    .slider-btn {
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      background:rgba(0,0,0,0.45);
+      color:white;
+      border:none;
+      padding:10px 12px;
+      font-size:24px;
+      cursor:pointer;
+      border-radius:6px;
+    }
+    .slider-btn.prev { left:10px; }
+    .slider-btn.next { right:10px; }
+    .slider-dots { text-align:center; margin-top:8px; }
+    .slider-dots button {
+      background:#d1d5db; border:none; width:10px; height:10px; border-radius:50%; margin:5px; cursor:pointer;
+    }
+    .slider-dots button.active { background:#0b61ff; }
+    .projects-note { text-align:center; color:#475569; font-size:13px; }
+
+    /* form & layout */
+    .two-col { display:grid; grid-template-columns:1fr 360px; gap:18px; align-items:start; }
+    @media (max-width:900px) { .two-col { grid-template-columns:1fr; } }
+
+    form { max-width:100%; background:white; padding:16px; border-radius:8px; box-shadow:0 6px 18px rgba(10,20,40,0.06); }
+    label { display:block; margin-top:12px; font-weight:600; }
+    input, textarea {
+      width:100%; padding:10px; margin-top:6px; border-radius:6px; border:1px solid #cbd5e1; font-size:14px;
+      box-sizing:border-box;
+    }
+    button { margin-top:12px; padding:10px 14px; background:#0078ff; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:600; }
+    button:hover { background:#0063d6; }
+
+    .error { color:#b91c1c; font-size:13px; min-height:18px; margin-top:6px; display:block; }
+    .success { color:#065f46; font-size:14px; margin-top:10px; }
+
+    /* small responsive tweaks */
+    @media (max-width:700px) {
+      .slide { height:200px; }
+      .top-nav { padding:8px 12px; }
+      .slider { max-width:100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="topNav" class="top-nav">
+    <a href="#top" class="logo">My Portfolio</a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#contact-section">Contact</a>
+    </div>
+  </nav>
+
+  <div id="top"></div>
+
+  <div class="container">
+    <header class="hero">
+      <h1>Welcome to My Week 3 Portfolio</h1>
+      <p>This is a fresh new project setup for JavaScript practice.</p>
+    </header>
+
+    <div id="tools">
+      <button id="testBtn">Click Me</button>
+    </div>
+
+    <!-- PROJECTS / SLIDER -->
+    <section id="projects" class="projects-section">
+      <h2>Projects</h2>
+
+      <div class="slider" id="slider">
+        <button class="slider-btn prev" id="prevBtn" aria-label="Previous">‹</button>
+
+        <div class="slides">
+          <img src="images/slide1.jpg" alt="Project slide 1" class="slide">
+          <img src="images/slide2.jpg" alt="Project slide 2" class="slide">
+          <img src="images/slide3.jpg" alt="Project slide 3" class="slide">
+        </div>
+
+        <button class="slider-btn next" id="nextBtn" aria-label="Next">›</button>
+      </div>
+
+      <div class="slider-dots" id="sliderDots" aria-hidden="false"></div>
+      <p class="projects-note">Tip: add `images/slide1.jpg`, `images/slide2.jpg`, `images/slide3.jpg` to your images folder.</p>
+    </section>
+
+    <!-- CONTACT & FORM (keep your validated form) -->
+    <section id="contact-section" style="margin-top:22px;">
+      <h2>Contact Me</h2>
+
+      <div class="two-col" style="margin-top:12px;">
+        <div>
+          <p style="color:#334155;">Use the form to send a message — validation shows inline errors before opening your email client.</p>
+          <!-- you can keep other content here -->
+        </div>
+
+        <form id="contactForm" action="mailto:your-email@example.com" method="post" enctype="text/plain" novalidate>
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="Enter your full name">
+          <span class="error" id="err-name" aria-live="polite"></span>
+
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com">
+          <span class="error" id="err-email" aria-live="polite"></span>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your message here"></textarea>
+          <span class="error" id="err-message" aria-live="polite"></span>
+
+          <button type="submit">Send Message</button>
+          <div id="form-result" class="success" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
